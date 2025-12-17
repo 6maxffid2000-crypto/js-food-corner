@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Food Corner – QR Order</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background:#fff8e1; }
+    header { background:#ffb300; padding:15px; text-align:center; color:#000; }
+    h1 { margin:0; }
+    .container { padding:15px; }
+    h2 { margin-top:25px; }
+    .item { display:flex; justify-content:space-between; background:#fff; padding:10px; margin-bottom:8px; border-radius:8px; }
+    .item button { background:#ffb300; border:none; padding:5px 10px; border-radius:5px; }
+    .cart { background:#fff; padding:10px; border-radius:8px; margin-top:15px; }
+    input { width:100%; padding:8px; margin:5px 0; }
+    .order-btn { width:100%; background:#25D366; color:white; padding:12px; border:none; font-size:16px; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JS Food Corner</h1>
+    <p>Scan • Order • Enjoy</p>
+  </header>
+
+  <div class="container">
+    <h2>Chaat Menu</h2>
+    <div class="item"><span>Special Chaat</span><span>Rs.140 <button onclick="add('Special Chaat',140)">+</button></span></div>
+    <div class="item"><span>Aloo Chana Chaat</span><span>Rs.60 <button onclick="add('Aloo Chana Chaat',60)">+</button></span></div>
+    <div class="item"><span>Bhel Puri</span><span>Rs.80 <button onclick="add('Bhel Puri',80)">+</button></span></div>
+    <div class="item"><span>Pani Puri</span><span>Rs.90 <button onclick="add('Pani Puri',90)">+</button></span></div>
+    <div class="item"><span>Chaat Papdi</span><span>Rs.100 <button onclick="add('Chaat Papdi',100)">+</button></span></div>
+    <div class="item"><span>Dahi Vada</span><span>Rs.110 <button onclick="add('Dahi Vada',110)">+</button></span></div>
+    <div class="item"><span>Dahi Bhalla</span><span>Rs.110 <button onclick="add('Dahi Bhalla',110)">+</button></span></div>
+    <div class="item"><span>Sav Batabat Puri</span><span>Rs.100 <button onclick="add('Sav Batabat Puri',100)">+</button></span></div>
+    <div class="item"><span>Samosa Chaat</span><span>Rs.50 <button onclick="add('Samosa Chaat',50)">+</button></span></div>
+    <div class="item"><span>Kachori Chaat</span><span>Rs.80 <button onclick="add('Kachori Chaat',80)">+</button></span></div>
+    <div class="item"><span>Chicken Chatpate</span><span>Rs.130 <button onclick="add('Chicken Chatpate',130)">+</button></span></div>
+    <div class="item"><span>Egg Chatpate</span><span>Rs.120 <button onclick="add('Egg Chatpate',120)">+</button></span></div>
+    <div class="item"><span>Chatpate</span><span>Rs.80 <button onclick="add('Chatpate',80)">+</button></span></div>
+    <div class="item"><span>Paneer Chatpate</span><span>Rs.90 <button onclick="add('Paneer Chatpate',90)">+</button></span></div>
+
+    <h2>Chinese & Snacks</h2>
+    <div class="item"><span>Chilly Paneer</span><span>Rs.210 <button onclick="add('Chilly Paneer',210)">+</button></span></div>
+    <div class="item"><span>Chilly Chicken (Bone)</span><span>Rs.215 <button onclick="add('Chilly Chicken Bone',215)">+</button></span></div>
+    <div class="item"><span>Chilly Chicken (Boneless)</span><span>Rs.250 <button onclick="add('Chilly Chicken Boneless',250)">+</button></span></div>
+    <div class="item"><span>Salt & Pepper Chicken</span><span>Rs.280 <button onclick="add('Salt & Pepper Chicken',280)">+</button></span></div>
+    <div class="item"><span>Chowmin (Veg)</span><span>Rs.100 <button onclick="add('Chowmin Veg',100)">+</button></span></div>
+    <div class="item"><span>Chowmin (Egg)</span><span>Rs.120 <button onclick="add('Chowmin Egg',120)">+</button></span></div>
+    <div class="item"><span>Chowmin (Chicken)</span><span>Rs.130 <button onclick="add('Chowmin Chicken',130)">+</button></span></div>
+    <div class="item"><span>Steam Momo (Veg)</span><span>Rs.100 <button onclick="add('Steam Momo Veg',100)">+</button></span></div>
+    <div class="item"><span>Steam Momo (Chicken)</span><span>Rs.140 <button onclick="add('Steam Momo Chicken',140)">+</button></span></div>
+    <div class="item"><span>Fry Rice (Veg)</span><span>Rs.130 <button onclick="add('Fry Rice Veg',130)">+</button></span></div>
+    <div class="item"><span>Fry Rice (Egg)</span><span>Rs.150 <button onclick="add('Fry Rice Egg',150)">+</button></span></div>
+    <div class="item"><span>Fry Rice (Chicken)</span><span>Rs.180 <button onclick="add('Fry Rice Chicken',180)">+</button></span></div>
+    <div class="item"><span>Special Falafel Roll</span><span>Rs.170 <button onclick="add('Falafel Roll',170)">+</button></span></div>
+
+    <div class="cart">
+      <h3>Your Order</h3>
+      <div id="cart"></div>
+      <input id="name" placeholder="Customer Name" />
+      <input id="table" placeholder="Table Number" />
+      <button class="order-btn" onclick="sendOrder()">Send Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    function add(item, price){
+      cart.push(item + ' - Rs.' + price);
+      document.getElementById('cart').innerHTML = cart.join('<br>');
+    }
+    function sendOrder(){
+      let name = document.getElementById('name').value;
+      let table = document.getElementById('table').value;
+      let text = 'JS Food Corner Order%0AName: '+name+'%0ATable: '+table+'%0AItems:%0A'+cart.join('%0A');
+      window.open('https://wa.me/9779811468008?text=' + text,'_blank');
+    }
+  </script>
+</body>
+</html>
